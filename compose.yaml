@@ -1,0 +1,18 @@
+services:
+  web:
+    build: .
+    image: noto-emoji-ai:local
+    environment:
+      OMP_NUM_THREADS: "6"
+      MKL_NUM_THREADS: "6"
+    ports:
+      - "127.0.0.1:8080:7860"
+    volumes:
+      - ./models:/app/models:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:7860/',timeout=4)"]
+      interval: 30s
+      start_period: 10s
+      start_interval: 2s
+      timeout: 5s
+      retries: 3

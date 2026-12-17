@@ -1,0 +1,14 @@
+# Optional local tests
+/.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+
+# Local AI weights, training runs and generated images
+/models/
+/runs/
+/outputs/
+
+# OS metadata
+.DS_Store
+Thumbs.db
